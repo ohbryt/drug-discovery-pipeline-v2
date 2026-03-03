@@ -13,6 +13,44 @@ from pathlib import Path
 from typing import Any
 
 from drugdiscovery.types import PipelineConfig, Candidate, TargetProfile
+
+
+def compute_diversity_scores(candidates: list[Candidate]) -> list[dict]:
+    """Compute diversity scores based on molecular similarity using Tanimoto."""
+    from rdkit import Chem
+    from rdkit import DataStructs
+
+    smiles_list = [c.smiles for c in candidates if c.smiles]
+    mols = [Chem.MolFromSmiles(s) for s in smiles_list]
+    mols = [m for m in mols if m is not None]
+
+    n = len(mols)
+    if n < 2:
+        return [
+            {"candidate_id": c.candidate_id, "diversity_score": 1.0} for c in candidates
+        ]
+
+    fps = [Chem.RDKFingerprint(m) for m in mols]
+    results = []
+
+    for i, c in enumerate(candidates):
+        if c.smiles is None:
+            results.append({"candidate_id": c.candidate_id, "diversity_score": 0.0})
+            continue
+
+        similarities = []
+        for j, fp in enumerate(fps):
+            if i != j:
+                sim = DataStructs.TanimotoSimilarity(fps[i], fp)
+                similarities.append(sim)
+
+        avg_sim = sum(similarities) / len(similarities) if similarities else 0
+        diversity = 1.0 - avg_sim
+        results.append({"candidate_id": c.candidate_id, "diversity_score": diversity})
+
+    return results
+
+
 from drugdiscovery.utils.chemistry import (
     compute_molecular_weight,
     compute_net_charge,
@@ -691,6 +729,10 @@ def compute_sequence_diversity(candidates: list[Candidate]) -> list[Candidate]:
 # receive zero binding credit.  More negative = stronger binding.
 BINDING_THRESHOLD = -5.0
 
+# Binding energy normalization bounds (kcal/mol).
+BINDING_ENERGY_MIN = -12.0
+BINDING_ENERGY_MAX = 0.0
+
 # Hard discard threshold (kcal/mol).  Candidates with binding_score above
 # this value are removed entirely before ranking — they are too weak to
 # be considered drug candidates.  Only applied when real docking data exists
@@ -836,15 +878,38 @@ def compute_ensemble_score(candidate: Candidate, config: PipelineConfig) -> floa
             )
         )
 
-    total_score = sum(normalize_score(s[2]) * s[1] for s in scores)
+    def _norm(s: tuple) -> float:
+        if s[0] == "binding_energy":
+            return normalize_score(
+                s[2],
+                score_min=BINDING_ENERGY_MIN,
+                score_max=BINDING_ENERGY_MAX,
+                invert=True,
+            )
+        return normalize_score(s[2])
+
+    total_score = sum(_norm(s) * s[1] for s in scores)
     total_weight = sum(s[1] for s in scores)
 
     return total_score / total_weight if total_weight > 0 else 0.0
 
 
-def normalize_score(score: float) -> float:
-    """Normalize scores to 0-1 range"""
-    return max(0.0, min(1.0, score))
+def normalize_score(
+    score: float, score_min: float = 0.0, score_max: float = 1.0, invert: bool = False
+) -> float:
+    """Normalize scores to 0-1 range.
+
+    For binding energy scores (negative values, more negative = better),
+    use invert=True with score_min=-12, score_max=0 to get proper normalization
+    where more negative binding scores map to higher normalized values.
+    """
+    score_range = score_max - score_min
+    if score_range < 1e-9:
+        return 0.5
+    raw_norm = (score - score_min) / score_range
+    if invert:
+        raw_norm = 1.0 - raw_norm
+    return max(0.0, min(1.0, raw_norm))
 
 
 def compute_sa_score(candidate: Candidate) -> Candidate:
