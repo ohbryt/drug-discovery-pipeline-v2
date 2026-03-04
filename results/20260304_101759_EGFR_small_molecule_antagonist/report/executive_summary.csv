@@ -1,0 +1,16 @@
+candidate_id,candidate_type,modality,source,smiles,iupac_name,sequence,molecular_weight,net_charge,binding_score,moa_predicted,selectivity_score,drug_likeness,admet_score,admet_flags,delivery_system,perturbation_score,cmap_connectivity,cmap_compound_match,network_effect_score,disease_signature_reversal,sa_score,composite_score,rank
+BRICS_00017,de_novo,small_molecule,brics_recombination,c1sc(NC2=NCCN2)nc1NC1=NCCN1,,,251.1,0.0,0.0,unknown,0.6,1.0,0.922,0,Oral,0.654,0.65,erlotinib,1.0,0.5,3.42,0.5064,1
+BRICS_00016,de_novo,small_molecule,brics_recombination,COc1nc(NC2=NCCN2)cs1,,,198.06,0.0,0.0,unknown,0.6,1.0,0.892,0,Oral,0.654,0.65,erlotinib,1.0,0.5,3.39,0.5019,2
+BRICS_00018,de_novo,small_molecule,brics_recombination,Oc1ccc(-c2nc(NC3=NCCN3)cs2)cc1O,,,276.07,0.0,0.0,unknown,0.6,1.0,0.892,0,Oral,0.654,0.65,erlotinib,1.0,0.5,2.86,0.5019,3
+BRICS_00021,de_novo,small_molecule,brics_recombination,Oc1ccc(-c2nc(NC3=NCCN3)cs2)cc1,,,260.07,0.0,0.0,unknown,0.6,1.0,0.892,0,Oral,0.654,0.65,erlotinib,1.0,0.5,2.7,0.5019,4
+BRICS_00022,de_novo,small_molecule,brics_recombination,c1cc(-c2nc(NC3=NCCN3)cs2)ccn1,,,245.07,0.0,0.0,unknown,0.6,1.0,0.892,0,Oral,0.654,0.65,erlotinib,1.0,0.5,2.82,0.5019,5
+BRICS_00017_PRODRUG1,modified,small_molecule,brics_recombination,c1sc(NC2=NCCN2)nc1NC1=NCCN1,,,251.1,0.0,0.0,unknown,0.6,1.0,0.922,0,Oral,0.0,0.0,,0.0,0.0,3.42,0.4083,6
+BRICS_00017_SALT1,modified,small_molecule,brics_recombination,c1sc(NC2=NCCN2)nc1NC1=NCCN1,,,251.1,0.0,0.0,unknown,0.6,1.0,0.922,0,Oral,0.0,0.0,,0.0,0.0,3.42,0.4083,7
+BRICS_00016_PRODRUG1,modified,small_molecule,brics_recombination,COc1nc(NC2=NCCN2)cs1,,,198.06,0.0,0.0,unknown,0.6,1.0,0.892,0,Oral,0.0,0.0,,0.0,0.0,3.39,0.4038,8
+BRICS_00016_SALT1,modified,small_molecule,brics_recombination,COc1nc(NC2=NCCN2)cs1,,,198.06,0.0,0.0,unknown,0.6,1.0,0.892,0,Oral,0.0,0.0,,0.0,0.0,3.39,0.4038,9
+BRICS_00018_PRODRUG1,modified,small_molecule,brics_recombination,Oc1ccc(-c2nc(NC3=NCCN3)cs2)cc1O,,,276.07,0.0,0.0,unknown,0.6,1.0,0.892,0,Oral,0.0,0.0,,0.0,0.0,2.86,0.4038,10
+BRICS_00018_SALT1,modified,small_molecule,brics_recombination,Oc1ccc(-c2nc(NC3=NCCN3)cs2)cc1O,,,276.07,0.0,0.0,unknown,0.6,1.0,0.892,0,Oral,0.0,0.0,,0.0,0.0,2.86,0.4038,11
+BRICS_00021_PRODRUG1,modified,small_molecule,brics_recombination,Oc1ccc(-c2nc(NC3=NCCN3)cs2)cc1,,,260.07,0.0,0.0,unknown,0.6,1.0,0.892,0,Oral,0.0,0.0,,0.0,0.0,2.7,0.4038,12
+BRICS_00021_SALT1,modified,small_molecule,brics_recombination,Oc1ccc(-c2nc(NC3=NCCN3)cs2)cc1,,,260.07,0.0,0.0,unknown,0.6,1.0,0.892,0,Oral,0.0,0.0,,0.0,0.0,2.7,0.4038,13
+BRICS_00022_PRODRUG1,modified,small_molecule,brics_recombination,c1cc(-c2nc(NC3=NCCN3)cs2)ccn1,,,245.07,0.0,0.0,unknown,0.6,1.0,0.892,0,Oral,0.0,0.0,,0.0,0.0,2.82,0.4038,14
+BRICS_00022_SALT1,modified,small_molecule,brics_recombination,c1cc(-c2nc(NC3=NCCN3)cs2)ccn1,,,245.07,0.0,0.0,unknown,0.6,1.0,0.892,0,Oral,0.0,0.0,,0.0,0.0,2.82,0.4038,15

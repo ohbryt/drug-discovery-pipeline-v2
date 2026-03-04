@@ -2,6 +2,7 @@
 
 import pytest
 from drugdiscovery.modules.admet import (
+    _count_lipinski_violations,
     _predict_peptide_admet,
     _gravy_to_solubility,
     _predict_cpp_score,
@@ -12,6 +13,7 @@ from drugdiscovery.modules.admet import (
     _compute_aggregate,
 )
 from drugdiscovery.types import ADMETProfile, Candidate
+from rdkit import Chem
 
 
 class TestGravyToSolubility:
@@ -156,3 +158,33 @@ def test_local_admet_comprehensive():
     assert "tpsa" in profile
     assert "num_rotatable_bonds" in profile
     assert profile["logp"] is not None
+
+
+class TestCountLipinskiViolations:
+    def test_no_violations(self):
+        # Aspirin - satisfies all Lipinski rules
+        mol = Chem.MolFromSmiles("CC(=O)OC1=CC=CC=C1C(=O)O")
+        assert mol is not None
+        violations = _count_lipinski_violations(mol)
+        assert violations == 0
+
+    def test_multiple_violations(self):
+        # Large molecule with multiple violations
+        mol = Chem.MolFromSmiles("CC(C)CC(C)C(C)C(C)C(C)C(C)C")
+        assert mol is not None
+        violations = _count_lipinski_violations(mol)
+        assert violations >= 1
+
+
+class TestComputeLocalADMETInvalidSMILES:
+    def test_invalid_smiles_returns_error(self):
+        from drugdiscovery.modules.admet import compute_local_admet
+
+        candidate = Candidate(
+            candidate_id="invalid_001",
+            smiles="INVALID_SMILES_STRING",
+            modality="small_molecule",
+        )
+        profile = compute_local_admet(candidate)
+        assert "error" in profile
+        assert profile["error"] == "Invalid SMILES"

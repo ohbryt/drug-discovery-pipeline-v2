@@ -1,0 +1,16 @@
+candidate_id,primary_system,secondary_system,route,tissue,rationale,formulation_notes
+BRICS_00009,Oral,IV infusion,oral,systemic,Oral preferred for systemic targets with adequate bioavailability,Standard formulation
+BRICS_00010,Oral,IV infusion,oral,systemic,Oral preferred for systemic targets with adequate bioavailability,Standard formulation
+BRICS_00013,Oral,IV infusion,oral,systemic,Oral preferred for systemic targets with adequate bioavailability,Standard formulation
+BRICS_00014,Oral,IV infusion,oral,systemic,Oral preferred for systemic targets with adequate bioavailability,Standard formulation
+BRICS_00016,Oral,IV infusion,oral,systemic,Oral preferred for systemic targets with adequate bioavailability,Standard formulation
+BRICS_00009_PRODRUG1,Oral,IV infusion,oral,systemic,Oral preferred for systemic targets with adequate bioavailability,Standard formulation
+BRICS_00009_SALT1,Oral,IV infusion,oral,systemic,Oral preferred for systemic targets with adequate bioavailability,Standard formulation
+BRICS_00010_PRODRUG1,Oral,IV infusion,oral,systemic,Oral preferred for systemic targets with adequate bioavailability,Standard formulation
+BRICS_00010_SALT1,Oral,IV infusion,oral,systemic,Oral preferred for systemic targets with adequate bioavailability,Standard formulation
+BRICS_00013_PRODRUG1,Oral,IV infusion,oral,systemic,Oral preferred for systemic targets with adequate bioavailability,Standard formulation
+BRICS_00013_SALT1,Oral,IV infusion,oral,systemic,Oral preferred for systemic targets with adequate bioavailability,Standard formulation
+BRICS_00014_PRODRUG1,Oral,IV infusion,oral,systemic,Oral preferred for systemic targets with adequate bioavailability,Standard formulation
+BRICS_00014_SALT1,Oral,IV infusion,oral,systemic,Oral preferred for systemic targets with adequate bioavailability,Standard formulation
+BRICS_00016_PRODRUG1,Oral,IV infusion,oral,systemic,Oral preferred for systemic targets with adequate bioavailability,Standard formulation
+BRICS_00016_SALT1,Oral,IV infusion,oral,systemic,Oral preferred for systemic targets with adequate bioavailability,Standard formulation

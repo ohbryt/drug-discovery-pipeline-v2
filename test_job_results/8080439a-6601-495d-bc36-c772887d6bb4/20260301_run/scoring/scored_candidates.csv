@@ -1,0 +1,6 @@
+candidate_id,candidate_type,modality,source,smiles,sequence,composite_score,rank,binding_score,selectivity_score,drug_likeness,admet_score,admet_flags,delivery_system,perturbation_score,molecular_weight,iupac_name
+CAND_000,de_novo,small_molecule,test,CO,,0.9,1,0.8,0.7,0.6,0.5,0,oral,0.4,300.0,
+CAND_001,de_novo,small_molecule,test,CCO,,0.8,2,0.75,0.7,0.6,0.5,0,oral,0.4,310.0,
+CAND_002,de_novo,small_molecule,test,CCCO,,0.7,3,0.7,0.7,0.6,0.5,0,oral,0.4,320.0,
+CAND_003,de_novo,small_molecule,test,CCCCO,,0.6,4,0.65,0.7,0.6,0.5,0,oral,0.4,330.0,
+CAND_004,de_novo,small_molecule,test,CCCCCO,,0.5,5,0.6,0.7,0.6,0.5,0,oral,0.4,340.0,

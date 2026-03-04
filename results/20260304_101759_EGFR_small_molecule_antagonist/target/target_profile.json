@@ -1,0 +1,294 @@
+{
+  "gene_name": "EGFR",
+  "uniprot_id": "P00533",
+  "organism": "Homo sapiens",
+  "protein_name": "Epidermal growth factor receptor",
+  "sequence": "MRPSGTAGAALLALLAALCPASRALEEKKVCQGTSNKLTQLGTFEDHFLSLQRMFNNCEVVLGNLEITYVQRNYDLSFLKTIQEVAGYVLIALNTVERIPLENLQIIRGNMYYENSYALAVLSNYDANKTGLKELPMRNLQEILHGAVRFSNNPALCNVESIQWRDIVSSDFLSNMSMDFQNHLGSCQKCDPSCPNGSCWGAGEENCQKLTKIICAQQCSGRCRGKSPSDCCHNQCAAGCTGPRESDCLVCRKFRDEATCKDTCPPLMLYNPTTYQMDVNPEGKYSFGATCVKKCPRNYVVTDHGSCVRACGADSYEMEEDGVRKCKKCEGPCRKVCNGIGIGEFKDSLSINATNIKHFKNCTSISGDLHILPVAFRGDSFTHTPPLDPQELDILKTVKEITGFLLIQAWPENRTDLHAFENLEIIRGRTKQHGQFSLAVVSLNITSLGLRSLKEISDGDVIISGNKNLCYANTINWKKLFGTSGQKTKIISNRGENSCKATGQVCHALCSPEGCWGPEPRDCVSCRNVSRGRECVDKCNLLEGEPREFVENSECIQCHPECLPQAMNITCTGRGPDNCIQCAHYIDGPHCVKTCPAGVMGENNTLVWKYADAGHVCHLCHPNCTYGCTGPGLEGCPTNGPKIPSIATGMVGALLLLLVVALGIGLFMRRRHIVRKRTLRRLLQERELVEPLTPSGEAPNQALLRILKETEFKKIKVLGSGAFGTVYKGLWIPEGEKVKIPVAIKELREATSPKANKEILDEAYVMASVDNPHVCRLLGICLTSTVQLITQLMPFGCLLDYVREHKDNIGSQYLLNWCVQIAKGMNYLEDRRLVHRDLAARNVLVKTPQHVKITDFGLAKLLGAEEKEYHAEGGKVPIKWMALESILHRIYTHQSDVWSYGVTVWELMTFGSKPYDGIPASEISSILEKGERLPQPPICTIDVYMIMVKCWMIDADSRPKFRELIIEFSKMARDPQRYLVIQGDERMHLPSPTDSNFYRALMDEEDMDDVVDADEYLIPQQGFFSSPSTSRTPLLSSLSATSNNSTVACIDRNGLQSCPIKEDSFLQRYSSDPTGALTEDSIDDTFLPVPEYINQSVPKRPAGSVQNPVYHNQPLNPAPSRDPHYQDPHSTAVGNPEYLNTVQPTCVNSTFDSPAHWAQKGSHQISLDNPDYQQDFFPKEAKPNGIFKGSTAENAEYLRVAPQSSEFIGA",
+  "sequence_length": 1210,
+  "molecular_weight": 134.28,
+  "function_description": "Receptor tyrosine kinase binding ligands of the EGF family and activating several signaling cascades to convert extracellular cues into appropriate cellular responses (PubMed:10805725, PubMed:27153536, PubMed:2790960, PubMed:35538033). Known ligands include EGF, TGFA/TGF-alpha, AREG, epigen/EPGN, BTC/betacellulin, epiregulin/EREG and HBEGF/heparin-binding EGF (PubMed:12297049, PubMed:15611079, PubMed:17909029, PubMed:20837704, PubMed:27153536, PubMed:2790960, PubMed:7679104, PubMed:8144591, PubMed:9419975). Ligand binding triggers receptor homo- and/or heterodimerization and autophosphorylation on key cytoplasmic residues. The phosphorylated receptor recruits adapter proteins like GRB2 which in turn activates complex downstream signaling cascades. Activates at least 4 major downstream signaling cascades including the RAS-RAF-MEK-ERK, PI3 kinase-AKT, PLCgamma-PKC and STATs modules (PubMed:27153536). May also activate the NF-kappa-B signaling cascade (PubMed:11116146). Also directly phosphorylates other proteins like RGS16, activating its GTPase activity and probably coupling the EGF receptor signaling to the G protein-coupled receptor signaling (PubMed:11602604). Also phosphorylates MUC1 and increases its interaction with SRC and CTNNB1/beta-catenin (PubMed:11483589). Positively regulates cell migration via interaction with CCDC88A/GIV which retains EGFR at the cell membrane following ligand stimulation, promoting EGFR signaling which triggers cell migration (PubMed:20462955). Plays a role in enhancing learning and memory performance (By similarity). Plays a role in mammalian pain signaling (long-lasting hypersensitivity) (By similarity)",
+  "subcellular_location": "Cell membrane; Endoplasmic reticulum membrane; Golgi apparatus membrane; Nucleus membrane; Endosome; Endosome membrane; Nucleus; Secreted",
+  "go_terms": [
+    "C:basal plasma membrane",
+    "C:basolateral plasma membrane",
+    "C:cell junction",
+    "C:cell surface",
+    "C:ciliary basal body",
+    "C:cilium",
+    "C:clathrin-coated endocytic vesicle membrane",
+    "C:cytoplasm",
+    "C:cytosol",
+    "C:early endosome membrane",
+    "C:endoplasmic reticulum membrane",
+    "C:endosome",
+    "C:endosome membrane",
+    "C:extracellular space",
+    "C:focal adhesion",
+    "C:Golgi apparatus",
+    "C:Golgi membrane",
+    "C:intracellular vesicle",
+    "C:membrane",
+    "C:membrane raft",
+    "C:multivesicular body, internal vesicle lumen",
+    "C:nuclear membrane",
+    "C:nucleus",
+    "C:perinuclear region of cytoplasm",
+    "C:plasma membrane",
+    "C:protein-containing complex",
+    "C:receptor complex",
+    "C:ruffle membrane",
+    "C:Shc-EGFR complex",
+    "C:sperm end piece",
+    "C:sperm midpiece",
+    "C:sperm principal piece",
+    "F:actin filament binding",
+    "F:ATP binding",
+    "F:ATPase binding",
+    "F:cadherin binding",
+    "F:chromatin binding",
+    "F:double-stranded DNA binding",
+    "F:enzyme binding",
+    "F:epidermal growth factor binding",
+    "F:epidermal growth factor receptor activity",
+    "F:identical protein binding",
+    "F:kinase binding",
+    "F:MAP kinase kinase kinase activity",
+    "F:protein phosphatase binding",
+    "F:protein tyrosine kinase activator activity",
+    "F:protein tyrosine kinase activity",
+    "F:transmembrane receptor protein tyrosine kinase activity",
+    "F:transmembrane signaling receptor activity",
+    "F:ubiquitin protein ligase binding",
+    "F:virus receptor activity",
+    "P:cell morphogenesis",
+    "P:cell surface receptor signaling pathway",
+    "P:cell-cell adhesion",
+    "P:cellular response to amino acid stimulus",
+    "P:cellular response to epidermal growth factor stimulus",
+    "P:cellular response to estradiol stimulus",
+    "P:cerebral cortex cell migration",
+    "P:digestive tract morphogenesis",
+    "P:embryonic placenta development",
+    "P:epidermal growth factor receptor signaling pathway",
+    "P:epithelial cell proliferation",
+    "P:ERBB2-EGFR signaling pathway",
+    "P:eyelid development in camera-type eye",
+    "P:gene expression",
+    "P:hair follicle development",
+    "P:learning or memory",
+    "P:morphogenesis of an epithelial fold",
+    "P:negative regulation of apoptotic process",
+    "P:negative regulation of cardiocyte differentiation",
+    "P:negative regulation of epidermal growth factor receptor signaling pathway",
+    "P:negative regulation of protein catabolic process",
+    "P:neuron differentiation",
+    "P:ossification",
+    "P:phosphatidylinositol 3-kinase/protein kinase B signal transduction",
+    "P:positive regulation of canonical Wnt signaling pathway",
+    "P:positive regulation of cell growth",
+    "P:positive regulation of cell migration",
+    "P:positive regulation of cell population proliferation",
+    "P:positive regulation of DNA repair",
+    "P:positive regulation of DNA replication",
+    "P:positive regulation of epidermal growth factor receptor signaling pathway",
+    "P:positive regulation of epithelial cell proliferation",
+    "P:positive regulation of ERK1 and ERK2 cascade",
+    "P:positive regulation of fibroblast proliferation",
+    "P:positive regulation of G1/S transition of mitotic cell cycle",
+    "P:positive regulation of MAPK cascade",
+    "P:positive regulation of miRNA transcription",
+    "P:positive regulation of peptidyl-serine phosphorylation",
+    "P:positive regulation of phosphatidylinositol 3-kinase/protein kinase B signal transduction",
+    "P:positive regulation of phosphorylation",
+    "P:positive regulation of protein kinase C signaling",
+    "P:positive regulation of protein localization to plasma membrane",
+    "P:positive regulation of protein phosphorylation",
+    "P:positive regulation of transcription by RNA polymerase II",
+    "P:protein insertion into membrane",
+    "P:protein ubiquitination",
+    "P:regulation of peptidyl-tyrosine phosphorylation",
+    "P:response to UV-A",
+    "P:salivary gland morphogenesis",
+    "P:signal transduction",
+    "P:ubiquitin-dependent endocytosis",
+    "P:ubiquitin-dependent protein catabolic process",
+    "P:xenobiotic transport"
+  ],
+  "binding_pockets": [
+    {
+      "pocket_id": "pocket_01",
+      "residue_numbers": [
+        718,
+        719,
+        720,
+        721,
+        722,
+        723,
+        724,
+        725,
+        726
+      ],
+      "residue_names": [],
+      "description": "",
+      "pocket_type": "binding_site",
+      "centroid": null
+    },
+    {
+      "pocket_id": "pocket_02",
+      "residue_numbers": [
+        745
+      ],
+      "residue_names": [],
+      "description": "",
+      "pocket_type": "binding_site",
+      "centroid": null
+    },
+    {
+      "pocket_id": "pocket_03",
+      "residue_numbers": [
+        790,
+        791
+      ],
+      "residue_names": [],
+      "description": "",
+      "pocket_type": "binding_site",
+      "centroid": null
+    },
+    {
+      "pocket_id": "pocket_04",
+      "residue_numbers": [
+        837
+      ],
+      "residue_names": [],
+      "description": "Proton acceptor",
+      "pocket_type": "active_site",
+      "centroid": null
+    },
+    {
+      "pocket_id": "pocket_05",
+      "residue_numbers": [
+        855
+      ],
+      "residue_names": [],
+      "description": "",
+      "pocket_type": "binding_site",
+      "centroid": null
+    },
+    {
+      "pocket_id": "pocket_06",
+      "residue_numbers": [
+        1016
+      ],
+      "residue_names": [],
+      "description": "Important for interaction with PIK3C2B",
+      "pocket_type": "site",
+      "centroid": null
+    }
+  ],
+  "structure_pdb_path": null,
+  "structure_source": "",
+  "anti_targets": [
+    {
+      "gene_name": "CLEC14A",
+      "uniprot_id": "Q86T13",
+      "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+    },
+    {
+      "gene_name": "EGFR",
+      "uniprot_id": "C9JYS6",
+      "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+    },
+    {
+      "gene_name": "EGFR",
+      "uniprot_id": "E7BSV0",
+      "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+    },
+    {
+      "gene_name": "EGFR",
+      "uniprot_id": "Q504U8",
+      "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+    },
+    {
+      "gene_name": "SEC61G-EGFR fusion",
+      "uniprot_id": "A0A2D3C335",
+      "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+    },
+    {
+      "gene_name": "SEC61G-EGFR fusion",
+      "uniprot_id": "A0A2D3C337",
+      "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+    },
+    {
+      "gene_name": "EGFR",
+      "uniprot_id": "A0A8V8TPW8",
+      "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+    },
+    {
+      "gene_name": "EGFR",
+      "uniprot_id": "A2VCQ7",
+      "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+    },
+    {
+      "gene_name": "EGFR",
+      "uniprot_id": "I3WA68",
+      "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+    },
+    {
+      "gene_name": "EGFR",
+      "uniprot_id": "I3WA72",
+      "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+    },
+    {
+      "gene_name": "EGFR",
+      "uniprot_id": "I3WA73",
+      "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+    },
+    {
+      "gene_name": "EGFR",
+      "uniprot_id": "Q147T7",
+      "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+    },
+    {
+      "gene_name": "EGFR",
+      "uniprot_id": "Q68GS6",
+      "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+    },
+    {
+      "gene_name": "EGFR",
+      "uniprot_id": "Q75MF2",
+      "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+    },
+    {
+      "gene_name": "EGFR",
+      "uniprot_id": "A0A068JCC9",
+      "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+    },
+    {
+      "gene_name": "EGFR",
+      "uniprot_id": "A0A068JD88",
+      "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+    },
+    {
+      "gene_name": "EGFR",
+      "uniprot_id": "A0A1Y0DMK7",
+      "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+    },
+    {
+      "gene_name": "EGFR",
+      "uniprot_id": "A0A7S9GFS3",
+      "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+    },
+    {
+      "gene_name": "EGFR",
+      "uniprot_id": "A7VMV4",
+      "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+    }
+  ],
+  "target_tissue": "systemic",
+  "metadata": {
+    "uniprot_query": "EGFR",
+    "sequence_length": 1210,
+    "pocket_count": 6,
+    "anti_target_count": 19
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "active": false,
+  "mode": "team",
+  "iteration": 0,
+  "max_iterations": 50,
+  "current_phase": "cancelled",
+  "task_description": "diag worker output2",
+  "started_at": "2026-03-03T03:40:41.041Z",
+  "tmux_pane_id": "%2",
+  "tmux_pane_set_at": "2026-03-03T03:40:41.041Z",
+  "linked_ralph": false,
+  "team_name": "diag-worker-output2",
+  "agent_count": 1,
+  "agent_types": "executor",
+  "completed_at": "2026-03-03T03:44:40.764Z"
+}

@@ -1,0 +1,2 @@
+[console_scripts]
+drugdiscovery = drugdiscovery.__main__:main

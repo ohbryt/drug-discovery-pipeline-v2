@@ -1,0 +1,22 @@
+[
+  {
+    "pocket_id": "pocket_01",
+    "residue_numbers": [
+      121
+    ],
+    "residue_names": [],
+    "description": "Interaction with the endogenous ligand GLP-1",
+    "pocket_type": "site",
+    "centroid": null
+  },
+  {
+    "pocket_id": "pocket_02",
+    "residue_numbers": [
+      128
+    ],
+    "residue_names": [],
+    "description": "Interaction with the endogenous ligand GLP-1",
+    "pocket_type": "site",
+    "centroid": null
+  }
+]

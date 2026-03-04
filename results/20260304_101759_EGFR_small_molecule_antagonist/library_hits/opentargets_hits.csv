@@ -1,0 +1,50 @@
+id,drug_name,drug_type,phase,mechanism_of_action,source
+CHEMBL1201179,LAPATINIB DITOSYLATE,Small molecule,4,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL3989921,NERATINIB MALEATE,Small molecule,4,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL1201577,CETUXIMAB,Antibody,4,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL1201827,PANITUMUMAB,Antibody,4,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL3353410,OSIMERTINIB,Small molecule,4,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL3545311,BRIGATINIB,Small molecule,4,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL4650319,MOBOCERTINIB,Small molecule,4,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL2105719,DACOMITINIB,Small molecule,4,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL3786343,OLMUTINIB,Small molecule,4,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL1743047,NECITUMUMAB,Antibody,4,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL4297774,AMIVANTAMAB,Antibody,4,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL24828,VANDETANIB,Small molecule,4,Epidermal growth factor receptor inhibitor,OpenTargets
+CHEMBL939,GEFITINIB,Small molecule,4,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL2105712,AFATINIB DIMALEATE,Small molecule,4,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL3545063,OSIMERTINIB MESYLATE,Small molecule,4,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL4802239,MOBOCERTINIB SUCCINATE,Small molecule,4,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL1079742,ERLOTINIB HYDROCHLORIDE,Small molecule,4,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL553,ERLOTINIB,Small molecule,3,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL1173655,AFATINIB,Small molecule,3,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL2108359,NIMOTUZUMAB,Antibody,3,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL3678958,RUSERONTINIB,Small molecule,3,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL3707277,DEPATUXIZUMAB MAFODOTIN,Antibody drug conjugate,3,Epidermal growth factor receptor erbB1 binding agent,OpenTargets
+CHEMBL4558324,LAZERTINIB,Small molecule,3,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL4761468,AUMOLERTINIB,Small molecule,3,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL180022,NERATINIB,Small molecule,3,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL2087361,ICOTINIB,Small molecule,3,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL554,LAPATINIB,Small molecule,3,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL2107863,RINDOPEPIMUT,Unknown,3,Epidermal growth factor receptor erbB1 vaccine antigen,OpenTargets
+CHEMBL3545308,ROCILETINIB,Small molecule,3,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL3545154,POZIOTINIB,Small molecule,3,Epidermal growth factor receptor inhibitor,OpenTargets
+CHEMBL3647420,PYROTINIB,Small molecule,3,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL3663929,NAQUOTINIB,Small molecule,3,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL4297258,FIRMONERTINIB,Small molecule,3,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL2107861,ZALUTUMUMAB,Antibody,3,Epidermal growth factor receptor erbB1 antagonist,OpenTargets
+CHEMBL4298088,CETUXIMAB SAROTALOCAN,Antibody drug conjugate,3,Epidermal growth factor receptor erbB1 binding agent,OpenTargets
+CHEMBL3544983,TESEVATINIB,Small molecule,3,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL4297865,ABIVERTINIB,Small molecule,3,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL4297866,ABIVERTINIB MALEATE,Small molecule,3,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL2110732,DACOMITINIB ANHYDROUS,Small molecule,3,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL2109388,FUTUXIMAB,Antibody,3,Epidermal growth factor receptor erbB1 antagonist,OpenTargets
+CHEMBL3989988,MODOTUXIMAB,Antibody,3,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL4594549,PIMURUTAMAB,Antibody,2,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL4297661,TARLOXOTINIB,Small molecule,2,Epidermal growth factor receptor inhibitor,OpenTargets
+CHEMBL3707294,DEPATUXIZUMAB,Antibody,2,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL2408045,SAPITINIB,Small molecule,2,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL4650290,GC1118,Unknown,2,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL3787344,NAZARTINIB,Small molecule,2,Epidermal growth factor receptor inhibitor,OpenTargets
+CHEMBL2108038,MATUZUMAB,Antibody,2,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets
+CHEMBL2109389,IMGATUZUMAB,Antibody,2,Epidermal growth factor receptor erbB1 inhibitor,OpenTargets

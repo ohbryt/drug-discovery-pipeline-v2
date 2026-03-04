@@ -1,0 +1,37 @@
+HETATM    1  O1  UNL     1       5.180  -1.437   0.587  1.00  0.00           O  
+HETATM    2  C1  UNL     1       4.196  -0.707   0.609  1.00  0.00           C  
+HETATM    3  O2  UNL     1       4.346   0.592   0.974  1.00  0.00           O  
+HETATM    4  C2  UNL     1       2.819  -1.035   0.288  1.00  0.00           C  
+HETATM    5  N1  UNL     1       1.811  -0.185   0.344  1.00  0.00           N  
+HETATM    6  C3  UNL     1       0.626  -0.812  -0.019  1.00  0.00           C  
+HETATM    7  C4  UNL     1      -0.636  -0.073  -0.037  1.00  0.00           C  
+HETATM    8  C5  UNL     1      -1.884  -0.715  -0.094  1.00  0.00           C  
+HETATM    9  C6  UNL     1      -3.072   0.026  -0.111  1.00  0.00           C  
+HETATM   10  C7  UNL     1      -3.016   1.414  -0.068  1.00  0.00           C  
+HETATM   11  O3  UNL     1      -4.147   2.173  -0.082  1.00  0.00           O  
+HETATM   12  C8  UNL     1      -1.795   2.071  -0.005  1.00  0.00           C  
+HETATM   13  C9  UNL     1      -0.611   1.330   0.012  1.00  0.00           C  
+HETATM   14  C10 UNL     1       0.769  -2.143  -0.362  1.00  0.00           C  
+HETATM   15  S1  UNL     1       2.408  -2.626  -0.210  1.00  0.00           S  
+HETATM   16  H1  UNL     1       5.302   0.673   1.160  1.00  0.00           H  
+HETATM   17  H2  UNL     1      -1.958  -1.799  -0.115  1.00  0.00           H  
+HETATM   18  H3  UNL     1      -4.022  -0.497  -0.154  1.00  0.00           H  
+HETATM   19  H4  UNL     1      -4.918   1.584  -0.119  1.00  0.00           H  
+HETATM   20  H5  UNL     1      -1.760   3.156   0.032  1.00  0.00           H  
+HETATM   21  H6  UNL     1       0.339   1.860   0.064  1.00  0.00           H  
+HETATM   22  H7  UNL     1       0.025  -2.851  -0.694  1.00  0.00           H  
+CONECT    1    2    2
+CONECT    2    3    4
+CONECT    3   16
+CONECT    4    5    5   15
+CONECT    5    6
+CONECT    6    7   14   14
+CONECT    7    8    8   13
+CONECT    8    9   17
+CONECT    9   10   10   18
+CONECT   10   11   12
+CONECT   11   19
+CONECT   12   13   13   20
+CONECT   13   21
+CONECT   14   15   22
+END

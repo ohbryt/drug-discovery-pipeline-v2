@@ -1,0 +1,97 @@
+[
+  {
+    "gene_name": "CLEC14A",
+    "uniprot_id": "Q86T13",
+    "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+  },
+  {
+    "gene_name": "EGFR",
+    "uniprot_id": "C9JYS6",
+    "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+  },
+  {
+    "gene_name": "EGFR",
+    "uniprot_id": "E7BSV0",
+    "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+  },
+  {
+    "gene_name": "EGFR",
+    "uniprot_id": "Q504U8",
+    "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+  },
+  {
+    "gene_name": "SEC61G-EGFR fusion",
+    "uniprot_id": "A0A2D3C335",
+    "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+  },
+  {
+    "gene_name": "SEC61G-EGFR fusion",
+    "uniprot_id": "A0A2D3C337",
+    "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+  },
+  {
+    "gene_name": "EGFR",
+    "uniprot_id": "A0A8V8TPW8",
+    "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+  },
+  {
+    "gene_name": "EGFR",
+    "uniprot_id": "A2VCQ7",
+    "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+  },
+  {
+    "gene_name": "EGFR",
+    "uniprot_id": "I3WA68",
+    "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+  },
+  {
+    "gene_name": "EGFR",
+    "uniprot_id": "I3WA72",
+    "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+  },
+  {
+    "gene_name": "EGFR",
+    "uniprot_id": "I3WA73",
+    "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+  },
+  {
+    "gene_name": "EGFR",
+    "uniprot_id": "Q147T7",
+    "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+  },
+  {
+    "gene_name": "EGFR",
+    "uniprot_id": "Q68GS6",
+    "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+  },
+  {
+    "gene_name": "EGFR",
+    "uniprot_id": "Q75MF2",
+    "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+  },
+  {
+    "gene_name": "EGFR",
+    "uniprot_id": "A0A068JCC9",
+    "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+  },
+  {
+    "gene_name": "EGFR",
+    "uniprot_id": "A0A068JD88",
+    "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+  },
+  {
+    "gene_name": "EGFR",
+    "uniprot_id": "A0A1Y0DMK7",
+    "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+  },
+  {
+    "gene_name": "EGFR",
+    "uniprot_id": "A0A7S9GFS3",
+    "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+  },
+  {
+    "gene_name": "EGFR",
+    "uniprot_id": "A7VMV4",
+    "similarity_note": "Same gene family as EGFR (prefix 'EGFR')"
+  }
+]

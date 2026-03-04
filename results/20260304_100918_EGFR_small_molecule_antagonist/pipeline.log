@@ -1,0 +1,283 @@
+2026-03-04 10:09:18 [INFO] drugdiscovery.config: Config snapshot saved to results/20260304_100918_EGFR_small_molecule_antagonist/config_snapshot.yaml
+2026-03-04 10:09:18 [INFO] drugdiscovery.pipeline: ======================================================================
+2026-03-04 10:09:18 [INFO] drugdiscovery.pipeline: DRUG DISCOVERY PIPELINE
+2026-03-04 10:09:18 [INFO] drugdiscovery.pipeline:   Target:   EGFR
+2026-03-04 10:09:18 [INFO] drugdiscovery.pipeline:   Modality: small_molecule
+2026-03-04 10:09:18 [INFO] drugdiscovery.pipeline:   Mode:     antagonist
+2026-03-04 10:09:18 [INFO] drugdiscovery.pipeline:   Device:   cpu
+2026-03-04 10:09:18 [INFO] drugdiscovery.pipeline:   Output:   results/20260304_100918_EGFR_small_molecule_antagonist
+2026-03-04 10:09:18 [INFO] drugdiscovery.pipeline: ======================================================================
+2026-03-04 10:09:18 [INFO] drugdiscovery.pipeline: [M1] Target Preparation
+2026-03-04 10:09:18 [INFO] drugdiscovery.modules.target_prep: M1 | Resolving target: 'EGFR'
+2026-03-04 10:09:18 [INFO] drugdiscovery.modules.target_prep: Treating 'EGFR' as a gene name; searching UniProt (human).
+2026-03-04 10:09:21 [INFO] drugdiscovery.modules.target_prep: Resolved gene 'EGFR' -> UniProt P00533
+2026-03-04 10:09:21 [INFO] drugdiscovery.modules.target_prep: M1 | Fetching UniProt JSON for P00533
+2026-03-04 10:09:22 [INFO] drugdiscovery.modules.target_prep: M1 | Fetching FASTA sequence for P00533
+2026-03-04 10:09:23 [INFO] drugdiscovery.modules.target_prep: M1 | Fetching AlphaFold structure for P00533
+2026-03-04 10:09:24 [WARNING] drugdiscovery.utils.web: GET https://alphafold.ebi.ac.uk/files/AF-P00533-F1-model_v4.pdb attempt 1/2 failed: 404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/files/AF-P00533-F1-model_v4.pdb
+2026-03-04 10:09:29 [WARNING] drugdiscovery.utils.web: GET https://alphafold.ebi.ac.uk/files/AF-P00533-F1-model_v4.pdb attempt 2/2 failed: 404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/files/AF-P00533-F1-model_v4.pdb
+2026-03-04 10:09:29 [WARNING] drugdiscovery.utils.web: AlphaFold structure not available for P00533
+2026-03-04 10:09:29 [WARNING] drugdiscovery.modules.target_prep: M1 | AlphaFold structure not available for P00533; continuing.
+2026-03-04 10:09:29 [INFO] drugdiscovery.modules.target_prep: M1 | Detecting binding pockets from UniProt features.
+2026-03-04 10:09:29 [INFO] drugdiscovery.modules.target_prep: Detected 6 binding pocket(s) from UniProt features.
+2026-03-04 10:09:29 [INFO] drugdiscovery.modules.target_prep: M1 | Searching for anti-targets in same gene family.
+2026-03-04 10:09:29 [INFO] drugdiscovery.modules.target_prep: Searching for anti-targets in family 'EGFR' (excluding P00533).
+2026-03-04 10:09:30 [INFO] drugdiscovery.modules.target_prep: Found 19 anti-target candidate(s).
+2026-03-04 10:09:30 [INFO] drugdiscovery.modules.target_prep: M1 | Auto-detecting target tissue from UniProt data.
+2026-03-04 10:09:30 [INFO] drugdiscovery.modules.target_prep: M1 | Auto-detected tissue: 'systemic'
+2026-03-04 10:09:30 [INFO] drugdiscovery.utils.io: Wrote JSON to results/20260304_100918_EGFR_small_molecule_antagonist/target/target_profile.json
+2026-03-04 10:09:30 [INFO] drugdiscovery.modules.target_prep: Saved FASTA to results/20260304_100918_EGFR_small_molecule_antagonist/target/target.fasta
+2026-03-04 10:09:30 [INFO] drugdiscovery.utils.io: Wrote JSON to results/20260304_100918_EGFR_small_molecule_antagonist/target/binding_pockets.json
+2026-03-04 10:09:30 [INFO] drugdiscovery.utils.io: Wrote JSON to results/20260304_100918_EGFR_small_molecule_antagonist/target/anti_targets.json
+2026-03-04 10:09:30 [INFO] drugdiscovery.modules.target_prep: M1 | All artefacts saved to results/20260304_100918_EGFR_small_molecule_antagonist/target
+2026-03-04 10:09:30 [INFO] drugdiscovery.modules.target_prep: M1 | Target preparation complete: EGFR / P00533 (1210 aa, 6 pockets, 19 anti-targets)
+2026-03-04 10:09:30 [INFO] drugdiscovery.pipeline: [M1] Target resolved: EGFR (P00533)
+2026-03-04 10:09:30 [INFO] drugdiscovery.pipeline: [M2] Library Screening
+2026-03-04 10:09:35 [INFO] drugdiscovery.databases.chembl: ChEMBL search_by_target('EGFR'): 0 results
+2026-03-04 10:09:35 [INFO] drugdiscovery.modules.library_screening: ChEMBL: 0 hits for EGFR
+2026-03-04 10:09:36 [WARNING] drugdiscovery.utils.web: GET https://www.drugbank.ca/unearth/q?searcher=drugs&query=EGFR attempt 1/2 failed: 403 Client Error: Forbidden for url: https://go.drugbank.com/unearth/q?searcher=drugs&query=EGFR
+2026-03-04 10:09:41 [WARNING] drugdiscovery.utils.web: GET https://www.drugbank.ca/unearth/q?searcher=drugs&query=EGFR attempt 2/2 failed: 403 Client Error: Forbidden for url: https://go.drugbank.com/unearth/q?searcher=drugs&query=EGFR
+2026-03-04 10:09:41 [WARNING] drugdiscovery.databases.drugbank: DrugBank website search failed: 403 Client Error: Forbidden for url: https://go.drugbank.com/unearth/q?searcher=drugs&query=EGFR
+2026-03-04 10:09:41 [WARNING] drugdiscovery.databases.drugbank: DrugBank: no data sources found. Download the full database:
+  curl -Lfv -o drugbank_full.zip -u EMAIL:PASSWORD \
+    https://go.drugbank.com/releases/5-1-14/downloads/all-full-database
+  unzip drugbank_full.zip -d data/drugbank/
+2026-03-04 10:09:41 [INFO] drugdiscovery.modules.library_screening: DrugBank: 0 hits
+2026-03-04 10:09:42 [WARNING] drugdiscovery.utils.web: GET https://coconut.naturalproducts.net/api/v2/search attempt 1/2 failed: 404 Client Error: Not Found for url: https://coconut.naturalproducts.net/api/v2/search?query=EGFR&limit=500
+2026-03-04 10:09:48 [WARNING] drugdiscovery.utils.web: GET https://coconut.naturalproducts.net/api/v2/search attempt 2/2 failed: 404 Client Error: Not Found for url: https://coconut.naturalproducts.net/api/v2/search?query=EGFR&limit=500
+2026-03-04 10:09:49 [WARNING] drugdiscovery.utils.web: GET https://coconut.naturalproducts.net/api/search/simple attempt 1/3 failed: 404 Client Error: Not Found for url: https://coconut.naturalproducts.net/api/search/simple?query=EGFR&perPage=500
+2026-03-04 10:09:56 [WARNING] drugdiscovery.utils.web: GET https://coconut.naturalproducts.net/api/search/simple attempt 2/3 failed: 404 Client Error: Not Found for url: https://coconut.naturalproducts.net/api/search/simple?query=EGFR&perPage=500
+2026-03-04 10:10:07 [WARNING] drugdiscovery.utils.web: GET https://coconut.naturalproducts.net/api/search/simple attempt 3/3 failed: 404 Client Error: Not Found for url: https://coconut.naturalproducts.net/api/search/simple?query=EGFR&perPage=500
+2026-03-04 10:10:08 [WARNING] drugdiscovery.databases.coconut: COCONUT: all search strategies failed for query 'EGFR'
+2026-03-04 10:10:08 [INFO] drugdiscovery.modules.library_screening: COCONUT: 0 hits
+2026-03-04 10:10:09 [WARNING] drugdiscovery.databases.pubchem_db: PubChem: no bioassays found for gene 'EGFR'
+2026-03-04 10:10:09 [INFO] drugdiscovery.modules.library_screening: PubChem: 0 hits for EGFR
+2026-03-04 10:10:09 [WARNING] drugdiscovery.utils.web: GET https://bindingdb.org/axis2/services/BDBService/getLigandsByUniprots attempt 1/3 failed: 404 Client Error: Not Found for url: https://bindingdb.org/axis2/services/BDBService/getLigandsByUniprots?uniprot=P00533&response=json
+2026-03-04 10:10:15 [WARNING] drugdiscovery.utils.web: GET https://bindingdb.org/axis2/services/BDBService/getLigandsByUniprots attempt 2/3 failed: 404 Client Error: Not Found for url: https://bindingdb.org/axis2/services/BDBService/getLigandsByUniprots?uniprot=P00533&response=json
+2026-03-04 10:10:25 [WARNING] drugdiscovery.utils.web: GET https://bindingdb.org/axis2/services/BDBService/getLigandsByUniprots attempt 3/3 failed: 404 Client Error: Not Found for url: https://bindingdb.org/axis2/services/BDBService/getLigandsByUniprots?uniprot=P00533&response=json
+2026-03-04 10:10:25 [WARNING] drugdiscovery.databases.bindingdb: BindingDB API unavailable (circuit breaker tripped, skipping future API calls): 404 Client Error: Not Found for url: https://bindingdb.org/axis2/services/BDBService/getLigandsByUniprots?uniprot=P00533&response=json
+2026-03-04 10:10:25 [INFO] drugdiscovery.modules.library_screening: BindingDB: 0 hits for P00533
+2026-03-04 10:10:26 [INFO] drugdiscovery.databases.opentargets: OpenTargets get_known_drugs('EGFR'): 49 unique drugs
+2026-03-04 10:10:26 [INFO] drugdiscovery.utils.io: Wrote 49 rows to results/20260304_100918_EGFR_small_molecule_antagonist/library_hits/opentargets_hits.csv
+2026-03-04 10:10:26 [INFO] drugdiscovery.modules.library_screening: Open Targets: 49 known drugs for EGFR
+2026-03-04 10:10:26 [INFO] drugdiscovery.modules.library_screening: Deduplicated: 41 -> 0 candidates
+2026-03-04 10:10:26 [INFO] drugdiscovery.pipeline: [M2] Library hits: 0 candidates
+2026-03-04 10:10:26 [INFO] drugdiscovery.pipeline: [M3] De Novo Design
+2026-03-04 10:10:26 [INFO] drugdiscovery.modules.de_novo_sm: Trying BRICS retrosynthetic recombination
+2026-03-04 10:10:26 [INFO] drugdiscovery.modules.de_novo_sm: [M3-SM] BRICS decomposed 24 molecules into 33 unique fragments
+2026-03-04 10:10:26 [INFO] drugdiscovery.modules.de_novo_sm: [M3-SM] Diversity filter: 150 → 127 candidates (threshold=0.85)
+2026-03-04 10:10:26 [INFO] drugdiscovery.modules.de_novo_sm: [M3-SM] BRICS recombination: 127 candidates from 33 fragments
+2026-03-04 10:10:26 [INFO] drugdiscovery.utils.io: Wrote 127 rows to results/20260304_100918_EGFR_small_molecule_antagonist/de_novo/candidates.csv
+2026-03-04 10:10:26 [INFO] drugdiscovery.modules.de_novo_sm: [M3-SM] Generated 127 small molecule candidates
+2026-03-04 10:10:26 [INFO] drugdiscovery.pipeline: [M3] De novo candidates: 127
+2026-03-04 10:10:26 [INFO] drugdiscovery.pipeline: [M4] Structure Prediction
+2026-03-04 10:10:28 [INFO] drugdiscovery.modules.structure_pred: Generated 127 SM conformers out of 127
+2026-03-04 10:10:28 [INFO] drugdiscovery.pipeline: [M4] Structure prediction complete for 127 candidates
+2026-03-04 10:10:28 [INFO] drugdiscovery.pipeline: [M4.5] Molecular Docking
+2026-03-04 10:10:28 [WARNING] drugdiscovery.modules.docking: [M4.5] No receptor PDB available (structure_pdb_path=None); skipping docking -- binding_score stays at 0.0
+2026-03-04 10:10:28 [INFO] drugdiscovery.pipeline: [M4.5] Docking complete for 127 candidates
+2026-03-04 10:10:28 [INFO] drugdiscovery.pipeline: [M4.6] Perturbation Biology Scoring
+2026-03-04 10:10:28 [INFO] drugdiscovery.modules.perturbation: [M4.6] Perturbation scoring for 127 candidates
+2026-03-04 10:10:28 [INFO] drugdiscovery.modules.perturbation: [M4.6] Target: EGFR, Tier weights: {'cmap_connectivity': 0.5, 'knn_transfer': 0.2, 'network_effect': 0.3}
+2026-03-04 10:10:29 [INFO] drugdiscovery.tools.string_ppi: [STRING] Found 30 interaction partners for EGFR
+2026-03-04 10:10:29 [INFO] drugdiscovery.modules.perturbation: [M4.6] Derived disease genes: 30 up, 19 down
+2026-03-04 10:10:29 [INFO] drugdiscovery.tools.string_ppi: [STRING] Found 50 interaction partners for EGFR
+2026-03-04 10:10:29 [INFO] drugdiscovery.tools.string_ppi: [STRING] Found 20 interaction partners for PTPN11
+2026-03-04 10:10:30 [INFO] drugdiscovery.tools.string_ppi: [STRING] Found 20 interaction partners for HBEGF
+2026-03-04 10:10:30 [INFO] drugdiscovery.tools.string_ppi: [STRING] Found 20 interaction partners for NRG1
+2026-03-04 10:10:30 [INFO] drugdiscovery.tools.string_ppi: [STRING] Found 20 interaction partners for TGFA
+2026-03-04 10:10:32 [INFO] drugdiscovery.tools.string_ppi: [STRING] Found 20 interaction partners for ERBB2
+2026-03-04 10:10:32 [INFO] drugdiscovery.tools.string_ppi: [STRING] Found 20 interaction partners for DCN
+2026-03-04 10:10:32 [INFO] drugdiscovery.tools.string_ppi: [STRING] Found 20 interaction partners for SHC1
+2026-03-04 10:10:33 [INFO] drugdiscovery.tools.string_ppi: [STRING] Found 20 interaction partners for SOS1
+2026-03-04 10:10:33 [INFO] drugdiscovery.tools.string_ppi: [STRING] Found 20 interaction partners for PIK3CA
+2026-03-04 10:10:34 [INFO] drugdiscovery.tools.string_ppi: [STRING] Found 20 interaction partners for ERBB3
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.string_ppi: [STRING] Network effect for EGFR: score=1.0000, genes=132, disease_overlap=30
+2026-03-04 10:10:37 [INFO] drugdiscovery.modules.perturbation: [M4.6] Network effect: score=1.0000, 132 genes, 30 disease overlap
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.modules.perturbation: [M4.6] Scored 50/127 candidates
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.modules.perturbation: [M4.6] Scored 100/127 candidates
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.tools.cmap_client: [CMAP] kNN match: erlotinib (sim=0.30) → connectivity=0.6500
+2026-03-04 10:10:37 [INFO] drugdiscovery.utils.io: Wrote 127 rows to results/20260304_100918_EGFR_small_molecule_antagonist/perturbation/perturbation_scores.csv
+2026-03-04 10:10:37 [INFO] drugdiscovery.modules.perturbation: [M4.6] Saved perturbation_scores.csv (127 rows)
+2026-03-04 10:10:37 [INFO] drugdiscovery.modules.perturbation: [M4.6] Saved network_effect.json
+2026-03-04 10:10:37 [INFO] drugdiscovery.modules.perturbation: [M4.6] Perturbation scoring complete. Mean=0.6540, Min=0.6540, Max=0.6540
+2026-03-04 10:10:37 [INFO] drugdiscovery.pipeline: [M4.6] Perturbation scores computed for 127 candidates
+2026-03-04 10:10:37 [INFO] drugdiscovery.pipeline: [M7] ADMET Prediction
+2026-03-04 10:10:38 [WARNING] drugdiscovery.utils.web: POST https://admetlab3.scbdd.com/api/aio-screening/predict attempt 1/1 failed: HTTPSConnectionPool(host='admetlab3.scbdd.com', port=443): Max retries exceeded with url: /api/aio-screening/predict (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1081)')))
+2026-03-04 10:10:38 [WARNING] drugdiscovery.tools.admetlab3: ADMETlab3 API unreachable (SSL/connection error) - disabling for remaining candidates: HTTPSConnectionPool(host='admetlab3.scbdd.com', port=443): Max retries exceeded with url: /api/aio-screening/predict (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1081)')))
+2026-03-04 10:10:38 [INFO] drugdiscovery.utils.io: Wrote 127 rows to results/20260304_100918_EGFR_small_molecule_antagonist/admet/admet_profiles.csv
+2026-03-04 10:10:38 [INFO] drugdiscovery.modules.admet: ADMET profiles saved for 127 candidates
+2026-03-04 10:10:38 [INFO] drugdiscovery.pipeline: [M7] ADMET profiles computed for 127 candidates
+2026-03-04 10:10:38 [INFO] drugdiscovery.pipeline: [M5] Binding & Scoring
+2026-03-04 10:10:38 [INFO] drugdiscovery.modules.scoring: [M5] Scoring 127 candidates …
+2026-03-04 10:10:38 [INFO] drugdiscovery.modules.scoring: [M5] No real docking data; skipping binding discard filter
+2026-03-04 10:10:38 [INFO] drugdiscovery.modules.scoring: [M5] Computing sequence diversity …
+2026-03-04 10:10:38 [INFO] drugdiscovery.modules.scoring: [M5] Binding score range: [0.0000, 0.0000]
+2026-03-04 10:10:38 [INFO] drugdiscovery.utils.io: Wrote 127 rows to results/20260304_100918_EGFR_small_molecule_antagonist/scoring/scored_candidates.csv
+2026-03-04 10:10:38 [INFO] drugdiscovery.modules.scoring: [M5] Saved scored_candidates.csv (127 rows)
+2026-03-04 10:10:38 [INFO] drugdiscovery.utils.io: Wrote 5 rows to results/20260304_100918_EGFR_small_molecule_antagonist/scoring/top_5_candidates.csv
+2026-03-04 10:10:38 [INFO] drugdiscovery.modules.scoring: [M5] Saved top_5_candidates.csv (5 rows)
+2026-03-04 10:10:38 [INFO] drugdiscovery.modules.scoring: [M5] Scoring complete. Best: BRICS_00009 (composite=0.5019)
+2026-03-04 10:10:38 [INFO] drugdiscovery.pipeline: [M5] Scored 127 candidates
+2026-03-04 10:10:38 [INFO] drugdiscovery.pipeline: [M5] Top 5 candidates selected
+2026-03-04 10:10:38 [INFO] drugdiscovery.pipeline: [M6] Modifications
+2026-03-04 10:10:38 [INFO] drugdiscovery.utils.io: Wrote 10 rows to results/20260304_100918_EGFR_small_molecule_antagonist/modifications/modified_candidates.csv
+2026-03-04 10:10:38 [INFO] drugdiscovery.modules.modifications: Generated 10 modified variants from 5 parents
+2026-03-04 10:10:38 [INFO] drugdiscovery.pipeline: [M6] Generated 10 modified variants
+2026-03-04 10:10:38 [INFO] drugdiscovery.pipeline: [M4.5] Re-docking 10 modified candidates
+2026-03-04 10:10:38 [WARNING] drugdiscovery.modules.docking: [M4.5] No receptor PDB available (structure_pdb_path=None); skipping docking -- binding_score stays at 0.0
+2026-03-04 10:10:38 [INFO] drugdiscovery.pipeline: [M4.5] Re-docking complete for 10 modified candidates
+2026-03-04 10:10:38 [INFO] drugdiscovery.pipeline: [M7] ADMET for modified candidates
+2026-03-04 10:10:38 [INFO] drugdiscovery.utils.io: Wrote 15 rows to results/20260304_100918_EGFR_small_molecule_antagonist/admet/admet_profiles.csv
+2026-03-04 10:10:38 [INFO] drugdiscovery.modules.admet: ADMET profiles saved for 15 candidates
+2026-03-04 10:10:38 [INFO] drugdiscovery.modules.scoring: [M5] Scoring 15 candidates …
+2026-03-04 10:10:38 [INFO] drugdiscovery.modules.scoring: [M5] No real docking data; skipping binding discard filter
+2026-03-04 10:10:38 [INFO] drugdiscovery.modules.scoring: [M5] Computing sequence diversity …
+2026-03-04 10:10:38 [INFO] drugdiscovery.modules.scoring: [M5] Binding score range: [0.0000, 0.0000]
+2026-03-04 10:10:38 [INFO] drugdiscovery.utils.io: Wrote 15 rows to results/20260304_100918_EGFR_small_molecule_antagonist/scoring/scored_candidates.csv
+2026-03-04 10:10:38 [INFO] drugdiscovery.modules.scoring: [M5] Saved scored_candidates.csv (15 rows)
+2026-03-04 10:10:38 [INFO] drugdiscovery.utils.io: Wrote 5 rows to results/20260304_100918_EGFR_small_molecule_antagonist/scoring/top_5_candidates.csv
+2026-03-04 10:10:38 [INFO] drugdiscovery.modules.scoring: [M5] Saved top_5_candidates.csv (5 rows)
+2026-03-04 10:10:38 [INFO] drugdiscovery.modules.scoring: [M5] Scoring complete. Best: BRICS_00009 (composite=0.5019)
+2026-03-04 10:10:38 [INFO] drugdiscovery.pipeline: [M8] Delivery System Recommendation
+2026-03-04 10:10:38 [INFO] drugdiscovery.utils.io: Wrote 15 rows to results/20260304_100918_EGFR_small_molecule_antagonist/delivery/delivery_recommendations.csv
+2026-03-04 10:10:38 [INFO] drugdiscovery.modules.delivery: Delivery recommendations assigned for 15 candidates (tissue=systemic, mito=False)
+2026-03-04 10:10:38 [INFO] drugdiscovery.pipeline: [M8] Delivery recommendations assigned
+2026-03-04 10:10:38 [INFO] drugdiscovery.pipeline: [M9] Final Report
+2026-03-04 10:10:44 [INFO] drugdiscovery.tools.pubchem: Resolved IUPAC names for 0 / 15 small-molecule candidates
+2026-03-04 10:10:44 [INFO] drugdiscovery.utils.io: Wrote 15 rows to results/20260304_100918_EGFR_small_molecule_antagonist/report/executive_summary.csv
+2026-03-04 10:10:44 [INFO] drugdiscovery.modules.reporting: Figures saved to results/20260304_100918_EGFR_small_molecule_antagonist/report/figures
+2026-03-04 10:10:44 [INFO] drugdiscovery.modules.reporting: Reports saved to results/20260304_100918_EGFR_small_molecule_antagonist/report
+2026-03-04 10:10:44 [INFO] drugdiscovery.pipeline: ======================================================================
+2026-03-04 10:10:44 [INFO] drugdiscovery.pipeline: PIPELINE COMPLETE
+2026-03-04 10:10:44 [INFO] drugdiscovery.pipeline:   Total candidates: 15
+2026-03-04 10:10:44 [INFO] drugdiscovery.pipeline:   Top candidate: BRICS_00009 (score=0.5019)
+2026-03-04 10:10:44 [INFO] drugdiscovery.pipeline:   Elapsed: 86.7 seconds
+2026-03-04 10:10:44 [INFO] drugdiscovery.pipeline:   Results: results/20260304_100918_EGFR_small_molecule_antagonist
+2026-03-04 10:10:44 [INFO] drugdiscovery.pipeline: ======================================================================

@@ -1,0 +1,3 @@
+candidate_id,smiles,sequence,composite_score
+C,CCO,,0.85
+D,CCCCO,,0.7

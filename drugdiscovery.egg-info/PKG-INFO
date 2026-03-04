@@ -1,0 +1,167 @@
+Metadata-Version: 2.4
+Name: drugdiscovery
+Version: 0.1.0
+Summary: Unified drug discovery pipeline supporting small molecules and peptides
+License: MIT
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: numpy>=1.24.0
+Requires-Dist: pandas>=2.0.0
+Requires-Dist: requests>=2.31.0
+Requires-Dist: biopython>=1.83
+Requires-Dist: rdkit>=2023.9.1
+Requires-Dist: pydantic>=2.5.0
+Requires-Dist: jinja2>=3.1.0
+Requires-Dist: tqdm>=4.66.0
+Requires-Dist: matplotlib>=3.8.0
+Requires-Dist: seaborn>=0.13.0
+Requires-Dist: pyyaml>=6.0
+Requires-Dist: python-dotenv>=1.0.0
+Provides-Extra: gpu
+Requires-Dist: torch>=2.1.0; extra == "gpu"
+Requires-Dist: transformers>=4.36.0; extra == "gpu"
+Requires-Dist: sentencepiece>=0.1.99; extra == "gpu"
+Provides-Extra: docking
+Requires-Dist: vina>=1.2.0; extra == "docking"
+Requires-Dist: meeko>=0.5.0; extra == "docking"
+Provides-Extra: cloud
+Requires-Dist: runpod>=1.6.0; extra == "cloud"
+Provides-Extra: web
+Requires-Dist: fastapi>=0.109.0; extra == "web"
+Requires-Dist: uvicorn[standard]>=0.27.0; extra == "web"
+Requires-Dist: sqlalchemy>=2.0.25; extra == "web"
+Requires-Dist: python-jose[cryptography]>=3.3.0; extra == "web"
+Requires-Dist: bcrypt>=4.0.0; extra == "web"
+Requires-Dist: python-multipart>=0.0.6; extra == "web"
+Requires-Dist: pydantic-settings>=2.1.0; extra == "web"
+Requires-Dist: email-validator>=2.1.0; extra == "web"
+Provides-Extra: dev
+Requires-Dist: pytest>=7.4.0; extra == "dev"
+Requires-Dist: pytest-cov>=4.1.0; extra == "dev"
+Requires-Dist: httpx>=0.26.0; extra == "dev"
+Provides-Extra: all
+Requires-Dist: drugdiscovery[cloud,dev,docking,gpu,web]; extra == "all"
+
+# Drug Discovery Pipeline
+
+Unified drug discovery platform supporting both small molecules and peptides, with agonist/antagonist targeting, library screening, de novo design, ADMET prediction, and delivery system recommendations.
+
+## Quick Start
+
+```bash
+# Install
+pip install -e .
+
+# Run peptide antagonist pipeline
+python -m drugdiscovery --modality peptide --mode antagonist --target YARS2
+
+# Run small molecule agonist pipeline
+python -m drugdiscovery --modality small_molecule --mode agonist --target EGFR
+```
+
+## Features
+
+- **Dual modality**: Small molecules and peptides in one unified pipeline
+- **9-module architecture**: Target prep → Library screening → De novo design → Structure prediction → Scoring → Modifications → ADMET → Delivery → Reporting
+- **Multi-database screening**: ChEMBL, DrugBank, COCONUT, ZINC22, BIOPEP, APD3, DBAASP
+- **De novo design**: PepMLM + DiffPepBuilder (peptides), REINVENT4/RDKit (small molecules)
+- **AI scoring**: Composite scoring with binding, selectivity, drug-likeness, diversity
+- **ADMET prediction**: Peptide-specific local computation + ADMETlab 3.0 API for small molecules
+- **Delivery recommendations**: Tissue-specific delivery system mapping
+- **GPU support**: Auto-detection with CPU fallback, RunPod cloud GPU integration
+
+## CLI Arguments
+
+| Argument | Required | Values | Description |
+|----------|----------|--------|-------------|
+| `--modality` | Yes | `small_molecule`, `peptide` | Drug modality |
+| `--mode` | Yes | `agonist`, `antagonist` | Mode of action |
+| `--target` | Yes | Gene name, UniProt ID, or PDB ID | Target protein |
+| `--tissue` | No | e.g., `lung`, `liver`, `brain` | Target tissue (auto-detected if omitted) |
+| `--top-n` | No | Integer (default: 20) | Top candidates to carry forward |
+| `--device` | No | `auto`, `cpu`, `cuda` | Compute device |
+| `--use-runpod` | No | Flag | Use RunPod for GPU tasks |
+| `--output` | No | Path (default: `results/`) | Output directory |
+| `--config` | No | YAML path | Config overrides |
+
+## Pipeline Modules
+
+| Module | Function | Tools |
+|--------|----------|-------|
+| M1: Target Prep | Resolve target, fetch structure, detect pockets | UniProt API, AlphaFold DB |
+| M2: Library Screening | Multi-database search and merge | ChEMBL, DrugBank, COCONUT, ZINC22 |
+| M3: De Novo Design | Generate novel candidates | PepMLM, DiffPepBuilder, RDKit |
+| M4: Structure Prediction | 3D structure generation | ESMFold, ColabFold, RDKit ETKDG |
+| M5: Scoring | Composite binding & property scoring | Physics-based + AI |
+| M6: Modifications | Chemical modifications | Cyclization, stapling, PEGylation, etc. |
+| M7: ADMET | Absorption, distribution, metabolism, excretion, toxicity | Local + ADMETlab 3.0 |
+| M8: Delivery | Tissue-specific delivery recommendation | Rule-based engine |
+| M9: Reporting | HTML + Markdown + CSV reports | Matplotlib, Jinja2 |
+
+## Output Structure
+
+Each run creates a timestamped directory:
+
+```
+results/<timestamp>_<target>_<modality>_<mode>/
+    config_snapshot.yaml
+    pipeline.log
+    target/                  # Target profile, FASTA, PDB, pockets
+    library_hits/            # Per-database CSV hits + merged
+    de_novo/                 # Generated candidates
+    scoring/                 # Scored and ranked candidates
+    modifications/           # Modified variants
+    admet/                   # ADMET profiles
+    delivery/                # Delivery recommendations
+    report/                  # HTML, Markdown, CSV, figures
+```
+
+## Configuration
+
+Override defaults via YAML config:
+
+```yaml
+scoring_weights:
+  binding_energy: 0.30
+  structure_confidence: 0.20
+  selectivity: 0.20
+  drug_likeness: 0.15
+  sequence_diversity: 0.15
+
+pepmlm:
+  lengths: [8, 10, 12, 15, 20]
+  num_per_length: 100
+  top_k: 5
+```
+
+## Requirements
+
+Core: `numpy`, `pandas`, `requests`, `biopython`, `rdkit`, `pydantic`, `jinja2`, `tqdm`, `matplotlib`, `seaborn`, `pyyaml`
+
+Optional: `torch`, `transformers` (GPU), `vina`, `meeko` (docking), `runpod` (cloud GPU)
+
+```bash
+pip install -e ".[all]"   # Install everything
+pip install -e ".[gpu]"   # GPU support only
+```
+
+## Testing
+
+```bash
+pip install -e ".[dev]"
+pytest tests/ -v
+```
+
+## Project Structure
+
+```
+drugdiscovery/
+    __main__.py          # CLI entry point
+    pipeline.py          # Orchestrator
+    config.py            # Config + CLI parsing
+    types.py             # Data types
+    modules/             # 9 pipeline modules (M1-M9)
+    databases/           # Database API clients
+    tools/               # External tool wrappers
+    utils/               # Shared utilities
+```

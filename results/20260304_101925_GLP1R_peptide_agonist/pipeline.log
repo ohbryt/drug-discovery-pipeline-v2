@@ -1,0 +1,40 @@
+2026-03-04 10:19:25 [INFO] drugdiscovery.config: Config snapshot saved to results/20260304_101925_GLP1R_peptide_agonist/config_snapshot.yaml
+2026-03-04 10:19:25 [INFO] drugdiscovery.pipeline: ======================================================================
+2026-03-04 10:19:25 [INFO] drugdiscovery.pipeline: DRUG DISCOVERY PIPELINE
+2026-03-04 10:19:25 [INFO] drugdiscovery.pipeline:   Target:   GLP1R
+2026-03-04 10:19:25 [INFO] drugdiscovery.pipeline:   Modality: peptide
+2026-03-04 10:19:25 [INFO] drugdiscovery.pipeline:   Mode:     agonist
+2026-03-04 10:19:25 [INFO] drugdiscovery.pipeline:   Device:   cpu
+2026-03-04 10:19:25 [INFO] drugdiscovery.pipeline:   Output:   results/20260304_101925_GLP1R_peptide_agonist
+2026-03-04 10:19:25 [INFO] drugdiscovery.pipeline: ======================================================================
+2026-03-04 10:19:25 [INFO] drugdiscovery.pipeline: [M1] Target Preparation
+2026-03-04 10:19:25 [INFO] drugdiscovery.modules.target_prep: M1 | Resolving target: 'GLP1R'
+2026-03-04 10:19:25 [INFO] drugdiscovery.modules.target_prep: Treating 'GLP1R' as a gene name; searching UniProt (human).
+2026-03-04 10:19:27 [INFO] drugdiscovery.modules.target_prep: Resolved gene 'GLP1R' -> UniProt P43220
+2026-03-04 10:19:27 [INFO] drugdiscovery.modules.target_prep: M1 | Fetching UniProt JSON for P43220
+2026-03-04 10:19:28 [INFO] drugdiscovery.modules.target_prep: M1 | Fetching FASTA sequence for P43220
+2026-03-04 10:19:29 [INFO] drugdiscovery.modules.target_prep: M1 | Fetching AlphaFold structure for P43220
+2026-03-04 10:19:30 [WARNING] drugdiscovery.utils.web: GET https://alphafold.ebi.ac.uk/files/AF-P43220-F1-model_v4.pdb attempt 1/2 failed: 404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/files/AF-P43220-F1-model_v4.pdb
+2026-03-04 10:19:35 [WARNING] drugdiscovery.utils.web: GET https://alphafold.ebi.ac.uk/files/AF-P43220-F1-model_v4.pdb attempt 2/2 failed: 404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/files/AF-P43220-F1-model_v4.pdb
+2026-03-04 10:19:35 [WARNING] drugdiscovery.utils.web: AlphaFold structure not available for P43220
+2026-03-04 10:19:35 [WARNING] drugdiscovery.modules.target_prep: M1 | AlphaFold structure not available for P43220; continuing.
+2026-03-04 10:19:35 [INFO] drugdiscovery.modules.target_prep: M1 | Detecting binding pockets from UniProt features.
+2026-03-04 10:19:35 [INFO] drugdiscovery.modules.target_prep: Detected 2 binding pocket(s) from UniProt features.
+2026-03-04 10:19:35 [INFO] drugdiscovery.modules.target_prep: M1 | Searching for anti-targets in same gene family.
+2026-03-04 10:19:35 [INFO] drugdiscovery.modules.target_prep: Searching for anti-targets in family 'GLP1R' (excluding P43220).
+2026-03-04 10:19:36 [INFO] drugdiscovery.modules.target_prep: Found 1 anti-target candidate(s).
+2026-03-04 10:19:36 [INFO] drugdiscovery.modules.target_prep: M1 | Auto-detecting target tissue from UniProt data.
+2026-03-04 10:19:36 [INFO] drugdiscovery.modules.target_prep: M1 | Auto-detected tissue: 'systemic'
+2026-03-04 10:19:36 [INFO] drugdiscovery.utils.io: Wrote JSON to results/20260304_101925_GLP1R_peptide_agonist/target/target_profile.json
+2026-03-04 10:19:36 [INFO] drugdiscovery.modules.target_prep: Saved FASTA to results/20260304_101925_GLP1R_peptide_agonist/target/target.fasta
+2026-03-04 10:19:36 [INFO] drugdiscovery.utils.io: Wrote JSON to results/20260304_101925_GLP1R_peptide_agonist/target/binding_pockets.json
+2026-03-04 10:19:36 [INFO] drugdiscovery.utils.io: Wrote JSON to results/20260304_101925_GLP1R_peptide_agonist/target/anti_targets.json
+2026-03-04 10:19:36 [INFO] drugdiscovery.modules.target_prep: M1 | All artefacts saved to results/20260304_101925_GLP1R_peptide_agonist/target
+2026-03-04 10:19:36 [INFO] drugdiscovery.modules.target_prep: M1 | Target preparation complete: GLP1R / P43220 (463 aa, 2 pockets, 1 anti-targets)
+2026-03-04 10:19:36 [INFO] drugdiscovery.pipeline: [M1] Target resolved: GLP1R (P43220)
+2026-03-04 10:19:36 [INFO] drugdiscovery.pipeline: [M2] Library Screening
+2026-03-04 10:19:42 [INFO] drugdiscovery.databases.chembl: ChEMBL search_by_target('GLP1R'): 500 results
+2026-03-04 10:19:42 [INFO] drugdiscovery.modules.library_screening: ChEMBL peptides: 0 hits
+2026-03-04 10:19:44 [WARNING] drugdiscovery.utils.web: GET https://biochemia.uwm.edu.pl/biopep-uwm/search/ attempt 1/2 failed: 404 Client Error: Not Found for url: https://biochemia.uwm.edu.pl/biopep-uwm/search/?activity=inhibitor&format=json
+2026-03-04 10:19:51 [WARNING] drugdiscovery.utils.web: GET https://biochemia.uwm.edu.pl/biopep-uwm/search/ attempt 2/2 failed: 404 Client Error: Not Found for url: https://biochemia.uwm.edu.pl/biopep-uwm/search/?activity=inhibitor&format=json
+2026-03-04 10:19:54 [WARNING] drugdiscovery.utils.web: GET https://biochemia.uwm.edu.pl/biopep-uwm/search/ attempt 1/2 failed: 404 Client Error: Not Found for url: https://biochemia.uwm.edu.pl/biopep-uwm/search/?activity=inhibitor

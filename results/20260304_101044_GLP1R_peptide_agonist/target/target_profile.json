@@ -1,0 +1,68 @@
+{
+  "gene_name": "GLP1R",
+  "uniprot_id": "P43220",
+  "organism": "Homo sapiens",
+  "protein_name": "Glucagon-like peptide 1 receptor",
+  "sequence": "MAGAPGPLRLALLLLGMVGRAGPRPQGATVSLWETVQKWREYRRQCQRSLTEDPPPATDLFCNRTFDEYACWPDGEPGSFVNVSCPWYLPWASSVPQGHVYRFCTAEGLWLQKDNSSLPWRDLSECEESKRGERSSPEEQLLFLYIIYTVGYALSFSALVIASAILLGFRHLHCTRNYIHLNLFASFILRALSVFIKDAALKWMYSTAAQQHQWDGLLSYQDSLSCRLVFLLMQYCVAANYYWLLVEGVYLYTLLAFSVLSEQWIFRLYVSIGWGVPLLFVVPWGIVKYLYEDEGCWTRNSNMNYWLIIRLPILFAIGVNFLIFVRVICIVVSKLKANLMCKTDIKCRLAKSTLTLIPLLGTHEVIFAFVMDEHARGTLRFIKLFTELSFTSFQGLMVAILYCFVNNEVQLEFRKSWERWRLEHLHIQRDSSMKPLKCPTSSLSSGATAGSSMYTATCQASCS",
+  "sequence_length": 463,
+  "molecular_weight": 53.03,
+  "function_description": "G-protein coupled receptor for glucagon-like peptide 1 (GLP-1) (PubMed:19861722, PubMed:26308095, PubMed:27196125, PubMed:28514449, PubMed:7517895, PubMed:8216285, PubMed:8405712). Ligand binding triggers activation of a signaling cascade that leads to the activation of adenylyl cyclase and increased intracellular cAMP levels (PubMed:19861722, PubMed:26308095, PubMed:27196125, PubMed:28514449, PubMed:7517895, PubMed:8216285, PubMed:8405712). Plays a role in regulating insulin secretion in response to GLP-1 (By similarity)",
+  "subcellular_location": "Cell membrane",
+  "go_terms": [
+    "C:membrane",
+    "C:plasma membrane",
+    "F:glucagon receptor activity",
+    "F:glucagon-like peptide 1 receptor activity",
+    "F:peptide hormone binding",
+    "F:transmembrane signaling receptor activity",
+    "P:activation of adenylate cyclase activity",
+    "P:adenylate cyclase-activating G protein-coupled receptor signaling pathway",
+    "P:cell surface receptor signaling pathway",
+    "P:hormone secretion",
+    "P:learning or memory",
+    "P:negative regulation of blood pressure",
+    "P:positive regulation of blood pressure",
+    "P:positive regulation of cytosolic calcium ion concentration",
+    "P:post-translational protein targeting to membrane, translocation",
+    "P:regulation of heart contraction",
+    "P:response to psychosocial stress"
+  ],
+  "binding_pockets": [
+    {
+      "pocket_id": "pocket_01",
+      "residue_numbers": [
+        121
+      ],
+      "residue_names": [],
+      "description": "Interaction with the endogenous ligand GLP-1",
+      "pocket_type": "site",
+      "centroid": null
+    },
+    {
+      "pocket_id": "pocket_02",
+      "residue_numbers": [
+        128
+      ],
+      "residue_names": [],
+      "description": "Interaction with the endogenous ligand GLP-1",
+      "pocket_type": "site",
+      "centroid": null
+    }
+  ],
+  "structure_pdb_path": null,
+  "structure_source": "",
+  "anti_targets": [
+    {
+      "gene_name": "GLP1R",
+      "uniprot_id": "A0A142FHB8",
+      "similarity_note": "Same gene family as GLP1R (prefix 'GLP1R')"
+    }
+  ],
+  "target_tissue": "systemic",
+  "metadata": {
+    "uniprot_query": "GLP1R",
+    "sequence_length": 463,
+    "pocket_count": 2,
+    "anti_target_count": 1
+  }
+}

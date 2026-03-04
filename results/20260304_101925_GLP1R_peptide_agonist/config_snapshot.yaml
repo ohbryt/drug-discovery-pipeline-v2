@@ -1,0 +1,37 @@
+modality: peptide
+mode: agonist
+target: GLP1R
+tissue: ''
+top_n: 3
+device: cpu
+use_runpod: false
+scoring_weights:
+  binding_energy: 0.3
+  selectivity: 0.2
+  drug_likeness: 0.1
+  admet_aggregate: 0.15
+  moa_consistency: 0.1
+  perturbation: 0.15
+pepmlm:
+  model_name: TianlaiChen/PepMLM-650M
+  lengths:
+  - 8
+  - 10
+  - 12
+  - 15
+  - 20
+  - 25
+  - 30
+  num_per_length: 50
+  top_k: 3
+diffpepbuilder:
+  num_samples: 100
+  peptide_length_min: 8
+  peptide_length_max: 25
+vina:
+  exhaustiveness: 32
+  n_poses: 10
+  box_size: 30.0
+library:
+  max_hits_per_db: 500
+  similarity_threshold: 0.7

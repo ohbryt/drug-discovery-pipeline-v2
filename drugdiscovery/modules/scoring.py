@@ -17,33 +17,54 @@ from drugdiscovery.types import PipelineConfig, Candidate, TargetProfile
 
 def compute_diversity_scores(candidates: list[Candidate]) -> list[dict]:
     """Compute diversity scores based on molecular similarity using Tanimoto."""
-    from rdkit import Chem
-    from rdkit import DataStructs
+    MAX_DIVERSITY_CANDIDATES = 200
 
-    smiles_list = [c.smiles for c in candidates if c.smiles]
-    mols = [Chem.MolFromSmiles(s) for s in smiles_list]
-    mols = [m for m in mols if m is not None]
+    try:
+        from rdkit import Chem
+        from rdkit import DataStructs
+        from rdkit.Chem import AllChem
+    except ImportError:
+        logger.warning("RDKit not available, diversity scoring skipped")
+        return [
+            {"candidate_id": c.candidate_id, "diversity_score": 0.0} for c in candidates
+        ]
 
-    n = len(mols)
-    if n < 2:
+    if len(candidates) > MAX_DIVERSITY_CANDIDATES:
+        candidates = candidates[:MAX_DIVERSITY_CANDIDATES]
+
+    valid = [(i, c) for i, c in enumerate(candidates) if c.smiles]
+    if len(valid) < 2:
         return [
             {"candidate_id": c.candidate_id, "diversity_score": 1.0} for c in candidates
         ]
 
-    fps = [Chem.RDKFingerprint(m) for m in mols]
-    results = []
+    mols = []
+    valid_indices = []
+    for i, c in valid:
+        mol = Chem.MolFromSmiles(c.smiles)
+        if mol is not None:
+            mols.append(mol)
+            valid_indices.append(i)
 
-    for i, c in enumerate(candidates):
-        if c.smiles is None:
+    if len(mols) < 2:
+        return [
+            {"candidate_id": c.candidate_id, "diversity_score": 1.0} for c in candidates
+        ]
+
+    fps = [AllChem.GetMorganFingerprintAsBitVect(m, radius=2, nBits=2048) for m in mols]
+
+    results = []
+    for orig_idx, c in enumerate(candidates):
+        if orig_idx not in valid_indices:
             results.append({"candidate_id": c.candidate_id, "diversity_score": 0.0})
             continue
 
-        similarities = []
-        for j, fp in enumerate(fps):
-            if i != j:
-                sim = DataStructs.TanimotoSimilarity(fps[i], fp)
-                similarities.append(sim)
-
+        fp_idx = valid_indices.index(orig_idx)
+        similarities = [
+            DataStructs.TanimotoSimilarity(fps[fp_idx], fps[j])
+            for j in range(len(fps))
+            if j != fp_idx
+        ]
         avg_sim = sum(similarities) / len(similarities) if similarities else 0
         diversity = 1.0 - avg_sim
         results.append({"candidate_id": c.candidate_id, "diversity_score": diversity})

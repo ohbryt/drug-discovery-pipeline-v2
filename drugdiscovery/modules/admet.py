@@ -26,6 +26,12 @@ from drugdiscovery.utils.chemistry import (
 from drugdiscovery.utils.io import write_csv
 from rdkit import Chem
 from rdkit.Chem import Descriptors, Lipinski, QED
+from rdkit.Chem.rdchem import Mol
+
+LIPINSKI_MW_LIMIT = 500
+LIPINSKI_LOGP_LIMIT = 5
+LIPINSKI_H_DONOR_LIMIT = 5
+LIPINSKI_H_ACCEPTOR_LIMIT = 10
 
 logger = logging.getLogger(__name__)
 
@@ -412,16 +418,16 @@ def compute_local_admet(candidate: Candidate) -> dict:
     return profile
 
 
-def _count_lipinski_violations(mol) -> int:
+def _count_lipinski_violations(mol: Mol) -> int:
     """Count Lipinski rule of five violations."""
     violations = 0
-    if Descriptors.MolWt(mol) > 500:
+    if Descriptors.MolWt(mol) > LIPINSKI_MW_LIMIT:
         violations += 1
-    if Descriptors.MolLogP(mol) > 5:
+    if Descriptors.MolLogP(mol) > LIPINSKI_LOGP_LIMIT:
         violations += 1
-    if Lipinski.NumHDonors(mol) > 5:
+    if Lipinski.NumHDonors(mol) > LIPINSKI_H_DONOR_LIMIT:
         violations += 1
-    if Lipinski.NumHAcceptors(mol) > 10:
+    if Lipinski.NumHAcceptors(mol) > LIPINSKI_H_ACCEPTOR_LIMIT:
         violations += 1
     return violations
 
