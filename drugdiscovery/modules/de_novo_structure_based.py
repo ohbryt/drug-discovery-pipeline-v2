@@ -6,11 +6,18 @@ import logging
 import random
 from typing import Optional
 
-from rdkit import Chem
-
 from drugdiscovery.types import Candidate, TargetProfile
 
 logger = logging.getLogger(__name__)
+
+# Try to import RDKit, but allow module to work without it
+try:
+    from rdkit import Chem
+
+    RDKIT_AVAILABLE = True
+except ImportError:
+    RDKIT_AVAILABLE = False
+    logger.warning("RDKit not available, structure-based generation will be limited")
 
 DEFAULT_FRAGMENTS = [
     "c1ccccc1",
@@ -30,6 +37,9 @@ MAX_STRUCTURE_BASED_CANDIDATES = 200
 
 def canonical_smiles(smiles: str) -> Optional[str]:
     """Convert SMILES to canonical form using RDKit."""
+    if not RDKIT_AVAILABLE:
+        # Return original SMILES if RDKit not available
+        return smiles
     try:
         mol = Chem.MolFromSmiles(smiles)
         if mol is not None:

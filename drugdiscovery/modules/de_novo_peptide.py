@@ -430,33 +430,3 @@ def _get_peptide_templates(mode: str) -> list[str]:
     if mode == "antagonist":
         return antagonist_templates
     return agonist_templates
-
-    # --- Step 4: Save candidates.csv ---
-    csv_rows = [c.to_dict() for c in candidates]
-    write_csv(output_dir / "candidates.csv", csv_rows)
-    logger.info("[M2] Saved candidates.csv (%d rows).", len(csv_rows))
-
-    # --- Step 5: Save candidates.fasta ---
-    fasta_entries: list[tuple[str, str]] = []
-    for c in candidates:
-        ppl_str = f"{c.perplexity:.4f}" if c.perplexity else "NA"
-        conf_str = f"{c.structure_confidence:.4f}" if c.structure_confidence else "NA"
-        header = (
-            f"{c.candidate_id} "
-            f"source={c.source} "
-            f"perplexity={ppl_str} "
-            f"structure_confidence={conf_str}"
-        )
-        fasta_entries.append((header, c.sequence))
-    write_fasta(output_dir / "candidates.fasta", fasta_entries)
-    logger.info("[M2] Saved candidates.fasta (%d sequences).", len(fasta_entries))
-
-    logger.info(
-        "[M2] De novo peptide design complete: %d candidates "
-        "(%d from PepMLM, %d from DiffPepBuilder).",
-        len(candidates),
-        sum(1 for c in candidates if c.source == "pepmlm"),
-        sum(1 for c in candidates if c.source == "diffpepbuilder"),
-    )
-
-    return candidates

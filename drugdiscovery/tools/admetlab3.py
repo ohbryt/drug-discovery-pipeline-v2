@@ -5,7 +5,6 @@ from __future__ import annotations
 import logging
 from typing import Any, Optional
 
-from drugdiscovery.modules.admet import compute_local_admet
 from drugdiscovery.types import Candidate, Modality
 from drugdiscovery.utils.web import (
     CircuitBreaker,
@@ -164,6 +163,9 @@ class ADMETLab3Client:
 
     def _local_fallback(self, smiles: str) -> dict:
         """Use local RDKit computation as fallback."""
+        # Lazy import to avoid circular dependency
+        from drugdiscovery.modules.admet import compute_local_admet
+
         candidate = Candidate(
             candidate_id="admetlab_fallback",
             smiles=smiles,

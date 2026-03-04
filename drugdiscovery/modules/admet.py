@@ -24,16 +24,29 @@ from drugdiscovery.utils.chemistry import (
     safe_float,
 )
 from drugdiscovery.utils.io import write_csv
-from rdkit import Chem
-from rdkit.Chem import Descriptors, Lipinski, QED
-from rdkit.Chem.rdchem import Mol
+
+logger = logging.getLogger(__name__)
+
+# Try to import RDKit, but allow module to work without it
+try:
+    from rdkit import Chem
+    from rdkit.Chem import Descriptors, Lipinski, QED
+    from rdkit.Chem.rdchem import Mol
+
+    RDKIT_AVAILABLE = True
+except ImportError:
+    RDKIT_AVAILABLE = False
+    Chem = None
+    Descriptors = None
+    Lipinski = None
+    QED = None
+    Mol = None
+    logger.warning("RDKit not available, small molecule ADMET will be limited")
 
 LIPINSKI_MW_LIMIT = 500
 LIPINSKI_LOGP_LIMIT = 5
 LIPINSKI_H_DONOR_LIMIT = 5
 LIPINSKI_H_ACCEPTOR_LIMIT = 10
-
-logger = logging.getLogger(__name__)
 
 
 # ---------------------------------------------------------------------------
@@ -320,6 +333,11 @@ def _predict_sm_admet(cand: Candidate) -> ADMETProfile:
 
 def _rdkit_admet(smiles: str, profile: ADMETProfile) -> ADMETProfile:
     """Compute ADMET properties using RDKit descriptors."""
+    if not RDKIT_AVAILABLE:
+        logger.warning("RDKit not available, cannot compute small molecule ADMET")
+        profile.aggregate_score = 0.3
+        return profile
+
     mol = Chem.MolFromSmiles(smiles)
     if mol is None:
         logger.warning("Invalid SMILES: %s", smiles)
@@ -398,6 +416,10 @@ def _rdkit_admet(smiles: str, profile: ADMETProfile) -> ADMETProfile:
 
 def compute_local_admet(candidate: Candidate) -> dict:
     """Compute local ADMET properties using RDKit."""
+    if not RDKIT_AVAILABLE:
+        logger.warning("RDKit not available, cannot compute local ADMET")
+        return {"error": "RDKit not available"}
+
     mol = Chem.MolFromSmiles(candidate.smiles)
     if mol is None:
         return {"error": "Invalid SMILES"}
@@ -420,6 +442,10 @@ def compute_local_admet(candidate: Candidate) -> dict:
 
 def _count_lipinski_violations(mol: Mol) -> int:
     """Count Lipinski rule of five violations."""
+    """Count Lipinski rule of five violations."""
+    if not RDKIT_AVAILABLE:
+        return 0
+
     violations = 0
     if Descriptors.MolWt(mol) > LIPINSKI_MW_LIMIT:
         violations += 1
