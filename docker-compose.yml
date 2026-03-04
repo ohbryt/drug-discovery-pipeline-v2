@@ -1,8 +1,58 @@
+version: '3.8'
+
 services:
+  # Main API service
   api:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    image: drug-discovery-pipeline:latest
+    container_name: drug-discovery-api
     ports:
       - "8000:8000"
+    volumes:
+      - job_results:/app/job_results
+      - db_data:/app/data
+      - ./configs:/app/configs:ro
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=sqlite:///./data/drugdiscovery_service.db
+      - PIPELINE_OUTPUT_DIR=/app/job_results
+      - REDIS_URL=redis://redis:6379
+      - LOG_LEVEL=INFO
+    deploy:
+      resources:
+        limits:
+          cpus: "3.5"
+          memory: 20G
+    restart: unless-stopped
+    depends_on:
+      - redis
+    networks:
+      - drug-discovery-network
+
+  # Redis for caching and job queue
+  redis:
+    image: redis:7-alpine
+    container_name: drug-discovery-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+    networks:
+      - drug-discovery-network
+
+  # Background worker
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    image: drug-discovery-pipeline:latest
+    container_name: drug-discovery-worker
     volumes:
       - job_results:/app/job_results
       - db_data:/app/data
@@ -11,13 +61,48 @@ services:
     environment:
       - DATABASE_URL=sqlite:///./data/drugdiscovery_service.db
       - PIPELINE_OUTPUT_DIR=/app/job_results
+      - REDIS_URL=redis://redis:6379
+      - LOG_LEVEL=INFO
     deploy:
       resources:
         limits:
-          cpus: "3.5"
-          memory: 20G
+          cpus: "2"
+          memory: 8G
     restart: unless-stopped
+    depends_on:
+      - redis
+    networks:
+      - drug-discovery-network
+
+  # Development environment
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    image: drug-discovery-pipeline:dev
+    container_name: drug-discovery-dev
+    volumes:
+      - .:/app
+      - /app/.venv
+      - /app/__pycache__
+    env_file:
+      - .env
+    environment:
+      - PYTHONPATH=/app
+      - LOG_LEVEL=DEBUG
+    stdin_open: true
+    tty: true
+    networks:
+      - drug-discovery-network
+    profiles:
+      - dev
 
 volumes:
   job_results:
   db_data:
+  redis-data:
+
+networks:
+  drug-discovery-network:
+    driver: bridge
